@@ -1,3 +1,27 @@
+<?php
+session_start();
+require_once __DIR__ . '/../controller/AuthController.php';
+
+$mensaje = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // CORRECCIÓN: Usamos 'username' y 'password' porque así se llaman en el HTML abajo
+    $nombre = trim($_POST['username'] ?? ''); 
+    $clave = trim($_POST['password'] ?? '');
+
+    if ($nombre === '' || $clave === '') {
+        $mensaje = 'Complete todos los campos';
+    } else {
+        $auth = new AuthController();
+        if ($auth->login($nombre, $clave)) {
+            header('Location: home.php');
+            exit;
+        }
+        $mensaje = 'Nombre de usuario o clave incorrectos';
+    }
+} 
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -18,9 +42,14 @@
             <div class="form-content">
                 <h1>HELLO!</h1>
                 <div class="h1-line"></div>
+                
+                <?php if ($mensaje): ?>
+                    <p style="color: red; font-size: 0.8rem; margin-bottom: 10px;"><?php echo $mensaje; ?></p>
+                <?php endif; ?>
+
                 <p class="subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elite.</p>
 
-                <form action="login_process.php" method="POST">
+                <form action="login.php" method="POST">
                     <div class="input-group">
                         <img src="../imagenes/usuario.ico" alt="user" class="input-icon">
                         <input type="text" name="username" placeholder="email or username" required>
@@ -50,3 +79,5 @@
         designed by <strong>freepik</strong>
     </footer>
 </div>
+</body>
+</html>
