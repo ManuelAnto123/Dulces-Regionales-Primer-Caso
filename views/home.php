@@ -36,7 +36,7 @@ AuthController::verificarSesion();
                 <ul>
                     <li><a href="home.php">Inicio</a></li>
                     <li><a href="pedidos.php">Pedidos</a></li>
-                    <li><a href="productos.php">Productos</a></li>
+                    <li><a href="producto.php">Productos</a></li>
                     <li><a href="cliente.php">Clientes</a></li>
                 </ul>
             </nav>
@@ -55,7 +55,7 @@ AuthController::verificarSesion();
             <ul>
                 <li><a href="home.php">Dashboard</a></li>
                 <li><a href="pedidos.php">Gestión de Pedidos</a></li>
-                <li><a href="productos.php">Inventario Dulces</a></li>
+                <li><a href="producto.php">Inventario Dulces</a></li>
                 <li><a href="cliente.php">Registro Clientes</a></li>
                 <li><a href="reportes.php">Reportes de Venta</a></li>
             </ul>
