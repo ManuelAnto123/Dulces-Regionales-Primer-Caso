@@ -27,10 +27,11 @@ class ClienteController
         try {
             $clienteModel = new Cliente();
 
-            if ($clienteModel->correoExiste($validacion['datos']['correo'])) {
+            // Validación de DNI único (Campo UNIQUE en tu tabla)
+            if ($clienteModel->dniExiste($validacion['datos']['dni'])) {
                 return [
                     'ok' => false,
-                    'mensaje' => 'El correo ya está registrado'
+                    'mensaje' => 'El DNI ya está registrado'
                 ];
             }
 
@@ -43,15 +44,9 @@ class ClienteController
                 ];
             }
 
-            return [
-                'ok' => false,
-                'mensaje' => 'No se pudo registrar el cliente'
-            ];
-        } catch (PDOException $e) {
-            return [
-                'ok' => false,
-                'mensaje' => 'Error al registrar el cliente'
-            ];
+            return ['ok' => false, 'mensaje' => 'No se pudo registrar el cliente'];
+        } catch (Exception $e) {
+            return ['ok' => false, 'mensaje' => 'Error al procesar el registro'];
         }
     }
 
@@ -60,10 +55,7 @@ class ClienteController
         $idCliente = (int)($post['idCliente'] ?? 0);
 
         if ($idCliente <= 0) {
-            return [
-                'ok' => false,
-                'mensaje' => 'Cliente no válido'
-            ];
+            return ['ok' => false, 'mensaje' => 'ID de cliente no válido'];
         }
 
         $validacion = $this->validarDatos($post);
@@ -75,163 +67,79 @@ class ClienteController
         try {
             $clienteModel = new Cliente();
 
-            if ($clienteModel->correoExiste($validacion['datos']['correo'], $idCliente)) {
+            // Verificar que el DNI no lo tenga otro cliente
+            if ($clienteModel->dniExiste($validacion['datos']['dni'], $idCliente)) {
                 return [
                     'ok' => false,
-                    'mensaje' => 'El correo ya está registrado por otro cliente'
+                    'mensaje' => 'El DNI ya pertenece a otro cliente'
                 ];
             }
 
             $actualizado = $clienteModel->actualizar($idCliente, $validacion['datos']);
 
             if ($actualizado) {
-                return [
-                    'ok' => true,
-                    'mensaje' => 'Cliente actualizado correctamente'
-                ];
+                return ['ok' => true, 'mensaje' => 'Cliente actualizado correctamente'];
             }
 
-            return [
-                'ok' => false,
-                'mensaje' => 'No se pudo actualizar el cliente'
-            ];
-        } catch (PDOException $e) {
-            return [
-                'ok' => false,
-                'mensaje' => 'Error al actualizar el cliente'
-            ];
+            return ['ok' => false, 'mensaje' => 'No se realizaron cambios'];
+        } catch (Exception $e) {
+            return ['ok' => false, 'mensaje' => 'Error al actualizar'];
         }
     }
 
     public function eliminar(int $idCliente): array
     {
         if ($idCliente <= 0) {
-            return [
-                'ok' => false,
-                'mensaje' => 'Cliente no válido'
-            ];
+            return ['ok' => false, 'mensaje' => 'ID no válido'];
         }
 
         try {
             $clienteModel = new Cliente();
-            $eliminado = $clienteModel->eliminar($idCliente);
-
-            if ($eliminado) {
-                return [
-                    'ok' => true,
-                    'mensaje' => 'Cliente eliminado correctamente'
-                ];
+            if ($clienteModel->eliminar($idCliente)) {
+                return ['ok' => true, 'mensaje' => 'Cliente eliminado'];
             }
-
-            return [
-                'ok' => false,
-                'mensaje' => 'No se pudo eliminar el cliente'
-            ];
-        } catch (PDOException $e) {
-            return [
-                'ok' => false,
-                'mensaje' => 'No se puede eliminar el cliente porque tiene información relacionada'
-            ];
+            return ['ok' => false, 'mensaje' => 'No se pudo eliminar'];
+        } catch (Exception $e) {
+            return ['ok' => false, 'mensaje' => 'El cliente tiene datos relacionados'];
         }
     }
 
     private function validarDatos(array $post): array
     {
-        $nombre = trim($post['txtNombre'] ?? '');
-        $apellido = trim($post['txtApellido'] ?? '');
-        $correo = trim($post['txtCorreo'] ?? '');
-        $dni = trim($post['txtDni'] ?? '');
-        $telefono = trim($post['txtTelefono'] ?? '');
+        // Limpieza de datos recibidos del formulario
+        $nombre    = trim($post['txtNombre'] ?? '');
+        $apellido  = trim($post['txtApellido'] ?? '');
+        $dni       = trim($post['txtDni'] ?? '');
+        $telefono  = trim($post['txtTelefono'] ?? '');
         $direccion = trim($post['txtDireccion'] ?? '');
-        $edad = trim($post['txtEdad'] ?? '');
+        $correo    = trim($post['txtCorreo'] ?? '');
 
-        if ($nombre === '' || $apellido === '' || $correo === '' || $telefono === '') {
+        // Validación de campos NOT NULL según tu tabla
+        if ($nombre === '' || $apellido === '' || $dni === '') {
             return [
                 'ok' => false,
-                'mensaje' => 'Complete los campos obligatorios'
+                'mensaje' => 'Nombre, Apellido y DNI son obligatorios'
             ];
         }
 
-        if (strlen($nombre) > 30) {
-            return [
-                'ok' => false,
-                'mensaje' => 'El nombre no debe superar los 30 caracteres'
-            ];
+        // Validaciones de longitud basadas en tu estructura VARCHAR
+        if (strlen($dni) > 15) {
+            return ['ok' => false, 'mensaje' => 'El DNI es demasiado largo (máx 15)'];
         }
 
-        if (strlen($apellido) > 50) {
-            return [
-                'ok' => false,
-                'mensaje' => 'El apellido no debe superar los 50 caracteres'
-            ];
-        }
-
-        if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
-            return [
-                'ok' => false,
-                'mensaje' => 'Ingrese un correo válido'
-            ];
-        }
-
-        if (strlen($correo) > 80) {
-            return [
-                'ok' => false,
-                'mensaje' => 'El correo no debe superar los 80 caracteres'
-            ];
-        }
-
-        if ($dni !== '' && !preg_match('/^[0-9]{8}$/', $dni)) {
-            return [
-                'ok' => false,
-                'mensaje' => 'El DNI debe tener exactamente 8 números'
-            ];
-        }
-
-        if (!preg_match('/^[0-9]{7,12}$/', $telefono)) {
-            return [
-                'ok' => false,
-                'mensaje' => 'El teléfono debe tener entre 7 y 12 números'
-            ];
-        }
-
-        if (strlen($direccion) > 90) {
-            return [
-                'ok' => false,
-                'mensaje' => 'La dirección no debe superar los 90 caracteres'
-            ];
-        }
-
-        if ($edad !== '') {
-            if (!ctype_digit($edad)) {
-                return [
-                    'ok' => false,
-                    'mensaje' => 'La edad debe ser un número válido'
-                ];
-            }
-
-            $edadInt = (int)$edad;
-
-            if ($edadInt < 0 || $edadInt > 120) {
-                return [
-                    'ok' => false,
-                    'mensaje' => 'Ingrese una edad válida'
-                ];
-            }
-            $edad = $edadInt;
-        } else {
-            $edad = null;
+        if (strlen($direccion) > 150) {
+            return ['ok' => false, 'mensaje' => 'La dirección es demasiado larga (máx 150)'];
         }
 
         return [
             'ok' => true,
             'datos' => [
-                'nombre' => $nombre,
-                'apellido' => $apellido,
-                'correo' => $correo,
-                'dni' => $dni !== '' ? $dni : null,
-                'telefono' => $telefono,
+                'nombre'    => $nombre,
+                'apellido'  => $apellido,
+                'dni'       => $dni,
+                'telefono'  => $telefono !== '' ? $telefono : null,
                 'direccion' => $direccion !== '' ? $direccion : null,
-                'edad' => $edad
+                'correo'    => $correo !== '' ? $correo : null
             ]
         ];
     }

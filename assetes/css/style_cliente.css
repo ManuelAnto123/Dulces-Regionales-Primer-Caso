@@ -1,308 +1,276 @@
-/* =========================
-   PALETA DE COLORES
-========================= */
-:root{
-    --color-fondo: #f5f9f7;
-    --color-primario: #2d6a4f;
-    --color-secundario: #d8f3dc;
-    --color-login: #40916c;
-    --btnPrimary: #6c9c28;
-    --btnSecondary: #f5c89e;
-    --color-texto: rgb(128, 125, 125);
-    --color-borde: #40916c;
-    --color-acento: #1b4332;
+/* ======= Paleta de colores Doña Solina ======= */
+:root {
+    --color-fondo: #f4f1f7;
+    --color-primario: #6c5ce7;
+    --color-secundario: #4834d4;
+    --color-texto: #2d3436;
+    --color-acento: #ff7675;
+    --blanco: #ffffff;
+    /* Variables adicionales para compatibilidad */
+    --btnPrimary: #6c5ce7;
+    --btnSecondary: #dfe6e9;
 }
 
-/* =========================
-   RESET
-========================= */
-*{
-    margin: 0;
+* {
     padding: 0;
+    margin: 0;
     box-sizing: border-box;
 }
 
-/* =========================
-   BODY
-========================= */
-body{
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    background: linear-gradient(
-        100deg,
-        var(--color-primario),
-        var(--color-secundario)
-    );
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-fondo);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-/* =========================
-   HEADER
-========================= */
-header{
+/* ======= HEADER ======= */
+header {
     width: 100%;
-    background-color: var(--btnPrimary);
 }
 
-/* Línea Superior */
-.lineaSuperior{
+.lineaSuperior {
+    background-color: var(--color-primario);
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
-    padding: 10px 20px;
+    padding: 8px 40px;
+    color: var(--blanco);
 }
 
-.lineaSupIzquierda{
+.lineaSupIzquierda {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 }
 
-.lineaSupIzquierda img{
-    width: 60px;
-    height: 50px;
+.lineaSupIzquierda img {
+    width: 40px;
+    height: 40px;
+    background: var(--blanco);
     border-radius: 50%;
+    padding: 3px;
 }
 
-.lineaSupIzquierda h1{
-    font-size: 30px;
-    color: white;
-    font-weight: 400;
+.lineaSupIzquierda h1 {
+    font-size: 20px;
+    font-weight: 600;
 }
 
-.lineaSupDerecha{
+.lineaSupDerecha {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
+    font-size: 14px;
 }
 
-.lineaSupDerecha a{
+.lineaSupDerecha a {
     text-decoration: none;
-    color: #145fe0;
-    font-size: 18px;
-}
-
-/* Línea Inferior */
-.lineaInferior{
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    background-color: var(--btnSecondary);
-    padding: 10px;
-}
-
-/* NAV */
-nav ul{
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-nav ul li{
-    list-style: none;
-}
-
-nav ul li a{
-    text-decoration: none;
-    color: var(--color-texto);
-    font-size: 16px;
+    color: #ffeaa7;
     font-weight: bold;
 }
 
-/* BUSCADOR */
-.buscar{
+/* ======= NAVBAR ======= */
+.lineaInferior {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
+    background-color: var(--color-secundario);
+    padding: 0 40px;
+    height: 40px;
 }
 
-.cajaBuscar{
+nav ul {
     display: flex;
-    align-items: center;
-    gap: 5px;
-    border: 1px solid var(--color-texto);
-    background-color: var(--color-acento);
-    border-radius: 10px;
-    padding: 5px;
+    list-style: none;
 }
 
-.cajaBuscar button{
-    width: 90px;
-    height: 30px;
-    background-color: var(--btnPrimary);
-    color: white;
+nav ul li a {
+    text-decoration: none;
+    color: var(--blanco);
+    font-size: 14px;
+    padding: 0 15px;
+    line-height: 40px;
+    display: block;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-acento);
+}
+
+/* ======= BUSCADOR ======= */
+.buscar .cajaBuscar {
+    display: flex;
+    align-items: center;
+    background: var(--blanco);
+    border-radius: 15px;
+    padding: 0 10px;
+    height: 28px;
+    width: 250px;
+}
+
+.cajaBuscar input {
     border: none;
-    border-radius: 8px;
+    outline: none;
+    padding: 0 8px;
+    font-size: 12px;
+    width: 100%;
+}
+
+.cajaBuscar button {
+    background: var(--color-primario);
+    color: var(--blanco);
+    border: none;
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 11px;
     cursor: pointer;
 }
 
-.cajaBuscar img{
-    width: 18px;
+.cajaBuscar img {
+    width: 14px;
+    height: 14px;
 }
 
-.cajaBuscar input{
-    width: 180px;
-    height: 30px;
-    border: none;
-    outline: none;
-    padding-left: 10px;
-    border-radius: 5px;
-}
-
-/* =========================
-   MAIN
-========================= */
-main{
+/* ======= ESTRUCTURA MAIN ======= */
+main {
     display: flex;
     flex: 1;
 }
 
-/* MENÚ VERTICAL */
-.menuVertical{
-    width: 250px;
-    min-height: 400px;
-    background-color: var(--color-primario);
-    padding: 20px 0;
+.menu_vertical {
+    width: 200px;
+    background-color: var(--blanco);
+    border-right: 1px solid #dfe6e9;
 }
 
-.menuVertical ul{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.menuVertical ul li{
+.menu_vertical ul {
+    padding-top: 10px;
     list-style: none;
-    width: 180px;
-    height: 40px;
-    text-align: center;
-    margin: 5px 0;
-    transition: 0.3s;
 }
 
-.menuVertical ul li:hover{
-    background-color: var(--btnPrimary);
-    border-radius: 5px;
-}
-
-.menuVertical ul li a{
-    display: block;
-    line-height: 40px;
+.menu_vertical ul li a {
     text-decoration: none;
-    color: white;
-    font-size: 16px;
+    color: var(--color-texto);
+    display: block;
+    padding: 12px 20px;
+    font-size: 14px;
+    transition: 0.2s;
 }
 
-/* CONTENIDO */
-.contenido{
-    width: 100%;
+.menu_vertical ul li a:hover {
+    background-color: var(--color-fondo);
+    color: var(--color-primario);
+    padding-left: 25px;
+}
+
+/* Contenedor de contenido flexible */
+.contenido {
+    flex: 1;
     display: flex;
     justify-content: center;
-    padding: 20px;
+    align-items: flex-start; /* Alineado arriba para tablas largas */
+    padding: 30px;
+    background-color: var(--color-fondo);
 }
 
-/* =========================
-   PANEL CLIENTES
-========================= */
-.panel-clientes{
-    width: 95%;
+/* =========================================
+   ADAPTACIÓN PANEL CLIENTES (ESTILO SOLINA)
+========================================= */
+.panel-clientes {
+    width: 100%;
     max-width: 1100px;
-    background-color: rgba(255,255,255,0.95);
+    background-color: rgba(255, 255, 255, 0.95);
     padding: 25px;
     border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* ENCABEZADO */
-.encabezado-panel{
+.encabezado-panel {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
 }
 
-.encabezado-panel h1{
+.encabezado-panel h1 {
     color: var(--color-primario);
     font-size: 28px;
     margin-bottom: 5px;
 }
 
-.encabezado-panel p{
+.encabezado-panel p {
     color: var(--color-texto);
     font-size: 14px;
 }
 
-.usuario-activo{
+.usuario-activo {
     background-color: var(--color-secundario);
-    padding: 10px 15px;
+    padding: 8px 15px;
     border-radius: 10px;
-    color: var(--color-acento);
+    color: var(--blanco); /* Cambiado a blanco para mejor contraste */
     font-weight: bold;
+    font-size: 13px;
 }
 
-/* MENSAJES */
-.mensaje{
-    padding: 12px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-}
-
-/* =========================
-   FORMULARIO
-========================= */
-.grid-formulario{
+/* FORMULARIO */
+.grid-formulario {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 15px;
 }
 
-.grupo-input{
+.grupo-input {
     display: flex;
     flex-direction: column;
 }
 
-.grupo-input label{
+.grupo-input label {
     margin-bottom: 5px;
     font-size: 14px;
     font-weight: bold;
-    color: var(--color-acento);
+    color: var(--color-primario); /* Usando primario para coherencia */
 }
 
-.grupo-input input{
+.grupo-input input {
     height: 40px;
-    border: 1px solid var(--btnSecondary);
+    border: 1px solid #ddd;
     border-radius: 6px;
     padding: 0 10px;
     outline: none;
+    font-family: inherit;
 }
 
-.grupo-input input:focus{
+.grupo-input input:focus {
     border: 2px solid var(--color-primario);
 }
 
 /* BOTONES */
-.botones-cliente{
+.botones-cliente {
     display: flex;
     gap: 10px;
     margin-top: 20px;
 }
 
-.btn-principal{
-    background-color: var(--btnPrimary);
+.btn-principal {
+    background-color: var(--color-primario);
     color: white;
     border: none;
     padding: 10px 20px;
     border-radius: 5px;
     cursor: pointer;
     transition: 0.3s;
+    font-weight: 600;
 }
 
-.btn-principal:hover{
-    background-color: var(--color-acento);
+.btn-principal:hover {
+    background-color: var(--color-secundario);
 }
 
-.btn-secundario{
+.btn-secundario {
     background-color: #999;
     color: white;
     border: none;
@@ -311,154 +279,91 @@ main{
     cursor: pointer;
     text-decoration: none;
     transition: 0.3s;
+    display: inline-block;
 }
 
-/* =========================
-   TABLA
-========================= */
-.separador{
+/* TABLA */
+.separador {
     height: 2px;
-    background-color: var(--color-secundario);
+    background-color: var(--color-fondo);
     margin: 30px 0;
 }
 
-.encabezado-tabla h2{
-    color: var(--color-primario);
-    font-size: 22px;
-}
-
-.tabla-responsive{
+.tabla-responsive {
     overflow-x: auto;
     margin-top: 15px;
+    border-radius: 8px;
 }
 
-table{
+table {
     width: 100%;
     min-width: 800px;
     border-collapse: collapse;
     background-color: white;
 }
 
-table thead tr{
+table thead tr {
     background-color: var(--color-primario);
     color: white;
 }
 
-table th,
-table td{
+table th, table td {
     padding: 12px;
-    border-bottom: 1px solid var(--color-secundario);
+    border-bottom: 1px solid #eee;
     text-align: left;
     font-size: 13px;
 }
 
-table tbody tr:hover{
-    background-color: var(--color-fondo);
+table tbody tr:hover {
+    background-color: #f8f7ff;
 }
 
-/* ACCIONES TABLA */
-.acciones-tabla{
+.acciones-tabla {
     display: flex;
-    gap: 5px;
+    gap: 8px;
 }
 
-.btn-editar{
+.btn-editar {
     background-color: #145fe0;
     color: white;
-    border: none;
-    padding: 6px 10px;
+    padding: 6px 12px;
     border-radius: 4px;
     text-decoration: none;
-    cursor: pointer;
+    font-size: 12px;
 }
 
-.btn-eliminar{
+.btn-eliminar {
     background-color: #d90429;
     color: white;
     border: none;
-    padding: 6px 10px;
+    padding: 6px 12px;
     border-radius: 4px;
     cursor: pointer;
+    font-size: 12px;
 }
 
-/* =========================
-   FOOTER
-========================= */
-footer{
+/* ======= FOOTER ======= */
+footer {
+    background-color: #2d3436;
+    color: var(--blanco);
     display: flex;
     justify-content: space-around;
-    align-items: center;
-    padding: 20px 40px;
-    background-color: var(--color-secundario);
+    padding: 15px;
+    font-size: 13px;
+    margin-top: auto;
 }
 
-.redes_sociales{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.redes{
+.redes {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-footer img{
-    width: 18px;
+.redes img {
+    width: 16px;
 }
 
-footer a{
+footer a {
+    color: #bdc3c7;
     text-decoration: none;
-    color: var(--btnPrimary);
-    font-size: 16px;
-}
-
-.contacto{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-/* =========================
-   RESPONSIVE
-========================= */
-@media (max-width: 768px){
-
-    .lineaSuperior,
-    .lineaInferior{
-        flex-direction: column;
-        gap: 10px;
-        padding: 10px;
-    }
-
-    main{
-        flex-direction: column;
-    }
-
-    .menuVertical{
-        width: 100%;
-        min-height: auto;
-    }
-
-    .contenido{
-        width: 100%;
-        padding: 10px;
-    }
-
-    .encabezado-panel{
-        flex-direction: column;
-        gap: 15px;
-        align-items: flex-start;
-    }
-
-    .botones-cliente{
-        flex-direction: column;
-    }
-
-    footer{
-        flex-direction: column;
-        gap: 20px;
-        text-align: center;
-    }
 }

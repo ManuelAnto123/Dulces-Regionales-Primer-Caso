@@ -1,274 +1,121 @@
 <?php
 
-
-
 require_once __DIR__ . '/../config/Database.php';
 
-
-
 class Cliente
-
 {
-
   private PDO $pdo;
 
-
-
   public function __construct()
-
   {
-
     $database = new Database();
-
     $this->pdo = $database->conectar();
-
   }
-
-
 
   public function listar(): array
-
   {
-
     $sql = "SELECT * FROM cliente ORDER BY id_cliente DESC";
-
     $stmt = $this->pdo->prepare($sql);
-
     $stmt->execute();
 
-
-
-    return $stmt->fetchAll();
-
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
   }
-
-
 
   public function obtenerPorId(int $idCliente): ?array
-
   {
-
     $sql = "SELECT * FROM cliente WHERE id_cliente = :id_cliente LIMIT 1";
-
     $stmt = $this->pdo->prepare($sql);
-
     $stmt->execute([
-
       'id_cliente' => $idCliente
-
     ]);
 
-
-
-    $cliente = $stmt->fetch();
-
-
+    $cliente = $stmt->fetch(PDO::FETCH_ASSOC);
 
     return $cliente ?: null;
-
   }
 
-
-
-  public function correoExiste(string $correo, ?int $idExcluir = null): bool
-
+  /**
+   * Valida si el DNI ya existe (importante porque es UNIQUE en tu SQL)
+   */
+  public function dniExiste(string $dni, ?int $idExcluir = null): bool
   {
-
     if ($idExcluir !== null) {
-
-      $sql = "SELECT id_cliente 
-
-          FROM cliente 
-
-          WHERE correo = :correo 
-
-          AND id_cliente != :id_cliente 
-
-          LIMIT 1";
-
-
-
-      $stmt = $this->pdo->prepare($sql);
-
-      $stmt->execute([
-
-        'correo' => $correo,
-
-        'id_cliente' => $idExcluir
-
-      ]);
-
+      $sql = "SELECT id_cliente FROM cliente WHERE dni = :dni AND id_cliente != :id_cliente LIMIT 1";
+      $params = ['dni' => $dni, 'id_cliente' => $idExcluir];
     } else {
-
-      $sql = "SELECT id_cliente 
-
-          FROM cliente 
-
-          WHERE correo = :correo 
-
-          LIMIT 1";
-
-
-
-      $stmt = $this->pdo->prepare($sql);
-
-      $stmt->execute([
-
-        'correo' => $correo
-
-      ]);
-
+      $sql = "SELECT id_cliente FROM cliente WHERE dni = :dni LIMIT 1";
+      $params = ['dni' => $dni];
     }
 
-
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute($params);
 
     return (bool) $stmt->fetch();
-
   }
-
-
 
   public function registrar(array $datos): int
-
   {
-
     $sql = "INSERT INTO cliente (
-
           nombre,
-
           apellido,
-
-          correo,
-
           dni,
-
           telefono,
-
           direccion,
-
-          edad
-
+          correo
         ) VALUES (
-
           :nombre,
-
           :apellido,
-
-          :correo,
-
           :dni,
-
           :telefono,
-
           :direccion,
-
-          :edad
-
+          :correo
         )";
 
-
-
     $stmt = $this->pdo->prepare($sql);
-
-
 
     $stmt->execute([
-
-      'nombre' => $datos['nombre'],
-
-      'apellido' => $datos['apellido'],
-
-      'correo' => $datos['correo'],
-
-      'dni' => $datos['dni'],
-
-      'telefono' => $datos['telefono'],
-
+      'nombre'    => $datos['nombre'],
+      'apellido'  => $datos['apellido'],
+      'dni'       => $datos['dni'],
+      'telefono'  => $datos['telefono'],
       'direccion' => $datos['direccion'],
-
-      'edad' => $datos['edad']
-
+      'correo'    => $datos['correo']
     ]);
-
-
 
     return (int) $this->pdo->lastInsertId();
-
   }
-
-
 
   public function actualizar(int $idCliente, array $datos): bool
-
   {
-
     $sql = "UPDATE cliente SET
-
-          nombre = :nombre,
-
-          apellido = :apellido,
-
-          correo = :correo,
-
-          dni = :dni,
-
-          telefono = :telefono,
-
+          nombre    = :nombre,
+          apellido  = :apellido,
+          dni       = :dni,
+          telefono  = :telefono,
           direccion = :direccion,
-
-          edad = :edad
-
+          correo    = :correo
         WHERE id_cliente = :id_cliente";
 
-
-
     $stmt = $this->pdo->prepare($sql);
 
-
-
     return $stmt->execute([
-
-      'nombre' => $datos['nombre'],
-
-      'apellido' => $datos['apellido'],
-
-      'correo' => $datos['correo'],
-
-      'dni' => $datos['dni'],
-
-      'telefono' => $datos['telefono'],
-
-      'direccion' => $datos['direccion'],
-
-      'edad' => $datos['edad'],
-
+      'nombre'     => $datos['nombre'],
+      'apellido'   => $datos['apellido'],
+      'dni'        => $datos['dni'],
+      'telefono'   => $datos['telefono'],
+      'direccion'  => $datos['direccion'],
+      'correo'     => $datos['correo'],
       'id_cliente' => $idCliente
-
     ]);
-
   }
-
-
 
   public function eliminar(int $idCliente): bool
-
   {
-
     $sql = "DELETE FROM cliente WHERE id_cliente = :id_cliente";
-
     $stmt = $this->pdo->prepare($sql);
 
-
-
     return $stmt->execute([
-
       'id_cliente' => $idCliente
-
     ]);
-
   }
-
 }
-
-
-
