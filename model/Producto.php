@@ -51,6 +51,22 @@ class Producto {
         ]);
     }
 
+    /**
+     * Reduce el stock disponible de un producto tras una venta.
+     * La condición 'stock >= :cant' evita que el inventario sea negativo.
+     */
+    public function descontarStock($id_producto, $cantidad) {
+        $sql = "UPDATE producto_regional 
+                SET stock = stock - :cant 
+                WHERE id_producto = :id AND stock >= :cantidad_minima";
+        $stmt = $this->db->prepare($sql);
+        return $stmt->execute([
+            ':cant' => $cantidad,
+            ':id'   => $id_producto,
+            ':cantidad_minima' => $cantidad
+        ]);
+    }
+
     public function eliminar($id) {
         $sql = "DELETE FROM producto_regional WHERE id_producto = :id";
         $stmt = $this->db->prepare($sql);
