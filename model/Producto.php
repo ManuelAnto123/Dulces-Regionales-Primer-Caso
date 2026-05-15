@@ -2,74 +2,81 @@
 require_once __DIR__ . '/../config/Database.php';
 
 class Producto {
-    private $db;
+    private PDO $db;
 
     public function __construct() {
         $this->db = (new Database())->conectar();
     }
 
-    public function listar() {
-        $sql = "SELECT * FROM producto_regional ORDER BY id_producto DESC";
+    public function listar(): array {
+        $sql = "SELECT p.*, c.nombre_categoria
+                FROM productos p
+                INNER JOIN categorias c ON c.id_categoria = p.id_categoria
+                ORDER BY p.id_producto DESC";
         return $this->db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function registrar($datos) {
-        $sql = "INSERT INTO producto_regional (nombre_producto, categoria, region_origen, precio, stock, descripcion) 
-                VALUES (:nombre, :cat, :reg, :prec, :stk, :desc)";
+    public function registrar(array $datos): bool {
+        $sql = "INSERT INTO productos (id_categoria, nombre_producto, marca, precio_venta, stock_actual)
+                VALUES (:id_categoria, :nombre_producto, :marca, :precio_venta, :stock_actual)";
+
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([
-            ':nombre' => $datos['nombre_producto'],
-            ':cat'    => $datos['categoria'],
-            ':reg'    => $datos['region_origen'],
-            ':prec'   => $datos['precio'],
-            ':stk'    => $datos['stock'],
-            ':desc'   => $datos['descripcion']
+            ':id_categoria'   => (int)$datos['id_categoria'],
+            ':nombre_producto'=> $datos['nombre_producto'],
+            ':marca'          => $datos['marca'] ?? null,
+            ':precio_venta'  => (float)$datos['precio_venta'],
+            ':stock_actual'  => (int)$datos['stock_actual'],
         ]);
     }
 
-    public function obtenerPorId($id) {
-        $sql = "SELECT * FROM producto_regional WHERE id_producto = :id";
+    public function obtenerPorId(int $id): ?array {
+        $sql = "SELECT p.*, c.nombre_categoria
+                FROM productos p
+                INNER JOIN categorias c ON c.id_categoria = p.id_categoria
+                WHERE p.id_producto = :id
+                LIMIT 1";
         $stmt = $this->db->prepare($sql);
         $stmt->execute([':id' => $id]);
-        return $stmt->fetch(PDO::FETCH_ASSOC);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $row ?: null;
     }
 
-    public function actualizar($datos) {
-        $sql = "UPDATE producto_regional SET 
-                nombre_producto = :nombre, categoria = :cat, region_origen = :reg, 
-                precio = :prec, stock = :stk, descripcion = :desc 
-                WHERE id_producto = :id";
+    public function actualizar(array $datos): bool {
+        $sql = "UPDATE productos SET
+                    id_categoria = :id_categoria,
+                    nombre_producto = :nombre_producto,
+                    marca = :marca,
+                    precio_venta = :precio_venta,
+                    stock_actual = :stock_actual
+                WHERE id_producto = :id_producto";
+
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([
-            ':id'     => $datos['id_producto'],
-            ':nombre' => $datos['nombre_producto'],
-            ':cat'    => $datos['categoria'],
-            ':reg'    => $datos['region_origen'],
-            ':prec'   => $datos['precio'],
-            ':stk'    => $datos['stock'],
-            ':desc'   => $datos['descripcion']
+            ':id_producto'     => (int)$datos['id_producto'],
+            ':id_categoria'    => (int)$datos['id_categoria'],
+            ':nombre_producto' => $datos['nombre_producto'],
+            ':marca'           => $datos['marca'] ?? null,
+            ':precio_venta'   => (float)$datos['precio_venta'],
+            ':stock_actual'   => (int)$datos['stock_actual'],
         ]);
     }
 
-    /**
-     * Reduce el stock disponible de un producto tras una venta.
-     * La condición 'stock >= :cant' evita que el inventario sea negativo.
-     */
-    public function descontarStock($id_producto, $cantidad) {
-        $sql = "UPDATE producto_regional 
-                SET stock = stock - :cant 
-                WHERE id_producto = :id AND stock >= :cantidad_minima";
+    public function eliminar(int $id): bool {
+        $sql = "DELETE FROM productos WHERE id_producto = :id";
+        $stmt = $this->db->prepare($sql);
+        return $stmt->execute([':id' => $id]);
+    }
+
+    public function descontarStock(int $id_producto, int $cantidad): bool {
+        $sql = "UPDATE productos
+                SET stock_actual = stock_actual - :cant
+                WHERE id_producto = :id AND stock_actual >= :cant";
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([
             ':cant' => $cantidad,
             ':id'   => $id_producto,
-            ':cantidad_minima' => $cantidad
         ]);
     }
-
-    public function eliminar($id) {
-        $sql = "DELETE FROM producto_regional WHERE id_producto = :id";
-        $stmt = $this->db->prepare($sql);
-        return $stmt->execute([':id' => $id]);
-    }
 }
+

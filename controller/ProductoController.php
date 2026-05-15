@@ -13,21 +13,23 @@ class ProductoController {
     }
 
     public function registrar($post) {
-        if (empty($post['txtNombre']) || empty($post['txtPrecio'])) {
-            return ['ok' => false, 'mensaje' => 'Nombre y Precio son obligatorios'];
+        if (empty($post['txtNombre']) || empty($post['txtPrecio']) || empty($post['idCategoria'])) {
+            return ['ok' => false, 'mensaje' => 'Nombre, Precio y Categoría son obligatorios'];
         }
+
         $datos = [
             'nombre_producto' => $post['txtNombre'],
-            'categoria'       => $post['txtCategoria'],
-            'region_origen'   => $post['txtRegion'],
-            'precio'          => $post['txtPrecio'],
-            'stock'           => $post['txtStock'],
-            'descripcion'     => $post['txtDescripcion']
+            'id_categoria'    => $post['idCategoria'],
+            'marca'           => $post['txtMarca'] ?? null,
+            'precio_venta'    => $post['txtPrecio'],
+            'stock_actual'    => $post['txtStock'],
         ];
-        return $this->modelo->registrar($datos) 
+
+        return $this->modelo->registrar($datos)
             ? ['ok' => true, 'mensaje' => 'Producto registrado con éxito']
             : ['ok' => false, 'mensaje' => 'Error al registrar producto'];
     }
+
 
     public function obtenerPorId($id) {
         return $this->modelo->obtenerPorId($id);
@@ -37,16 +39,17 @@ class ProductoController {
         $datos = [
             'id_producto'     => $post['idProducto'],
             'nombre_producto' => $post['txtNombre'],
-            'categoria'       => $post['txtCategoria'],
-            'region_origen'   => $post['txtRegion'],
-            'precio'          => $post['txtPrecio'],
-            'stock'           => $post['txtStock'],
-            'descripcion'     => $post['txtDescripcion']
+            'id_categoria'    => $post['idCategoria'],
+            'marca'           => $post['txtMarca'] ?? null,
+            'precio_venta'    => $post['txtPrecio'],
+            'stock_actual'    => $post['txtStock'],
         ];
+
         return $this->modelo->actualizar($datos)
             ? ['ok' => true, 'mensaje' => 'Producto actualizado']
             : ['ok' => false, 'mensaje' => 'Error al actualizar'];
     }
+
 
     public function eliminar($id) {
         return $this->modelo->eliminar($id)

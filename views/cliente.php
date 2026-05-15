@@ -3,6 +3,7 @@ session_start();
 require_once __DIR__ . '/../controller/AuthController.php';
 require_once __DIR__ . '/../controller/ClienteController.php';
 
+
 AuthController::verificarSesion();
 
 function e($valor): string {
@@ -12,8 +13,8 @@ function e($valor): string {
 $clienteController = new ClienteController();
 $mensaje = '';
 $tipoMensaje = '';
-// Campos del CRUD (Sin edad)
-$idCliente = ''; $nombre = ''; $apellido = ''; $correo = ''; $dni = ''; $telefono = ''; $direccion = '';
+// Campos del CRUD (ventas_armas_supervivencia.clientes)
+$idCliente = ''; $nombre = ''; $dni = ''; $telefono = ''; $direccion = '';
 $modoEditar = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -25,12 +26,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $tipoMensaje = $resultado['ok'] ? 'exito' : 'error';
         if (!$resultado['ok']) {
             $nombre = trim($_POST['txtNombre'] ?? '');
-            $apellido = trim($_POST['txtApellido'] ?? '');
-            $correo = trim($_POST['txtCorreo'] ?? '');
             $dni = trim($_POST['txtDni'] ?? '');
             $telefono = trim($_POST['txtTelefono'] ?? '');
             $direccion = trim($_POST['txtDireccion'] ?? '');
         }
+
     }
 
     if ($accion === 'actualizar') {
@@ -41,12 +41,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $modoEditar = true;
             $idCliente = trim($_POST['idCliente'] ?? '');
             $nombre = trim($_POST['txtNombre'] ?? '');
-            $apellido = trim($_POST['txtApellido'] ?? '');
-            $correo = trim($_POST['txtCorreo'] ?? '');
             $dni = trim($_POST['txtDni'] ?? '');
             $telefono = trim($_POST['txtTelefono'] ?? '');
             $direccion = trim($_POST['txtDireccion'] ?? '');
         }
+
     }
 
     if ($accion === 'eliminar') {
@@ -64,9 +63,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['editar'])) {
         $modoEditar = true;
         $idCliente = $clienteEditar['id_cliente'];
         $nombre = $clienteEditar['nombre'];
-        $apellido = $clienteEditar['apellido'];
-        $correo = $clienteEditar['correo'];
         $dni = $clienteEditar['dni'];
+
         $telefono = $clienteEditar['telefono'];
         $direccion = $clienteEditar['direccion'];
     }
@@ -123,9 +121,11 @@ $clientes = $clienteController->listar();
             <ul>
                 <li><a href="home.php">Dashboard</a></li>
                 <li><a href="pedidos.php">Gestión de Pedidos</a></li>
-                <li><a href="producto.php">Inventario Dulces</a></li>
+                <li><a href="producto.php">Inventario Productos</a></li>
                 <li><a href="cliente.php">Registro Clientes</a></li>
                 <li><a href="reportes.php">Reportes de Venta</a></li>
+                <li><a href="categorias.php">Gestión de Categorías</a></li>
+                <li><a href="ventas.php">Gestión de Ventas</a></li>
             </ul>
         </section>
 
@@ -152,18 +152,12 @@ $clientes = $clienteController->listar();
                             <label>Nombre *</label>
                             <input type="text" name="txtNombre" value="<?php echo e($nombre); ?>" required>
                         </div>
-                        <div class="grupo-input">
-                            <label>Apellido *</label>
-                            <input type="text" name="txtApellido" value="<?php echo e($apellido); ?>" required>
-                        </div>
+
                         <div class="grupo-input">
                             <label>DNI *</label>
                             <input type="text" name="txtDni" value="<?php echo e($dni); ?>" required>
                         </div>
-                        <div class="grupo-input">
-                            <label>Correo *</label>
-                            <input type="email" name="txtCorreo" value="<?php echo e($correo); ?>" required>
-                        </div>
+
                         <div class="grupo-input">
                             <label>Teléfono *</label>
                             <input type="text" name="txtTelefono" value="<?php echo e($telefono); ?>" required>
@@ -193,7 +187,7 @@ $clientes = $clienteController->listar();
                                 <th>ID</th>
                                 <th>Cliente</th>
                                 <th>DNI</th>
-                                <th>Correo</th>
+
                                 <th>Teléfono</th>
                                 <th>Dirección</th>
                                 <th>Acciones</th>
@@ -204,9 +198,10 @@ $clientes = $clienteController->listar();
                                 <?php foreach ($clientes as $c): ?>
                                     <tr>
                                         <td><?php echo e($c['id_cliente']); ?></td>
-                                        <td><?php echo e($c['nombre'] . ' ' . $c['apellido']); ?></td>
+                                        <td><?php echo e($c['nombre']); ?></td>
+
                                         <td><?php echo e($c['dni']); ?></td>
-                                        <td><?php echo e($c['correo']); ?></td>
+
                                         <td><?php echo e($c['telefono']); ?></td>
                                         <td><?php echo e($c['direccion']); ?></td>
                                         <td class="acciones-tabla">

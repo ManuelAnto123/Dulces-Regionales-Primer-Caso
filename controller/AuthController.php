@@ -9,9 +9,10 @@ class AuthController
     $usuario = $usuarioModel->login($nombre, $clave);
     if ($usuario) {
       $_SESSION['id_usuario'] = $usuario['id_usuario'];
-      // Guardamos el nombre_usuario de tu tabla SQL
-      $_SESSION['usuario'] = $usuario['nombre_usuario'];
-      $_SESSION['rol'] = $usuario['rol'];
+      // Guardamos los campos de tu nueva BD
+      $_SESSION['usuario'] = $usuario['usuario'];
+      $_SESSION['rol'] = $usuario['nombre_rol'];
+
       return true;
     }
     return false;

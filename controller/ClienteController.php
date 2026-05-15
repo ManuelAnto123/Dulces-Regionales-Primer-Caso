@@ -106,21 +106,20 @@ class ClienteController
 
     private function validarDatos(array $post): array
     {
-        // Limpieza de datos recibidos del formulario
+        // Limpieza de datos recibidos del formulario (clientes)
         $nombre    = trim($post['txtNombre'] ?? '');
-        $apellido  = trim($post['txtApellido'] ?? '');
         $dni       = trim($post['txtDni'] ?? '');
         $telefono  = trim($post['txtTelefono'] ?? '');
         $direccion = trim($post['txtDireccion'] ?? '');
-        $correo    = trim($post['txtCorreo'] ?? '');
 
         // Validación de campos NOT NULL según tu tabla
-        if ($nombre === '' || $apellido === '' || $dni === '') {
+        if ($nombre === '' || $dni === '') {
             return [
                 'ok' => false,
-                'mensaje' => 'Nombre, Apellido y DNI son obligatorios'
+                'mensaje' => 'Nombre y DNI son obligatorios'
             ];
         }
+
 
         // Validaciones de longitud basadas en tu estructura VARCHAR
         if (strlen($dni) > 15) {
@@ -135,11 +134,9 @@ class ClienteController
             'ok' => true,
             'datos' => [
                 'nombre'    => $nombre,
-                'apellido'  => $apellido,
                 'dni'       => $dni,
                 'telefono'  => $telefono !== '' ? $telefono : null,
-                'direccion' => $direccion !== '' ? $direccion : null,
-                'correo'    => $correo !== '' ? $correo : null
+                'direccion' => $direccion !== '' ? $direccion : null
             ]
         ];
     }

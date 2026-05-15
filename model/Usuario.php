@@ -10,20 +10,27 @@ class Usuario {
     }
 
     public function login(string $identificador, string $clave): ?array {
-        // Ajustado a: nombre_usuario, correo y estado
-        $sql = 'SELECT * FROM usuario WHERE (nombre_usuario = :nombre OR correo = :correo) AND estado = "Activo" LIMIT 1';
+        // Ajustado a tu nueva BD:
+        // usuarios(usuario, clave, id_rol) y roles(id_rol, nombre_rol)
+        $sql = 'SELECT u.*, r.nombre_rol
+                FROM usuarios u
+                INNER JOIN roles r ON r.id_rol = u.id_rol
+                WHERE u.usuario = :identificador
+                LIMIT 1';
         $stmt = $this->pdo->prepare($sql);
-        $stmt->execute([':nombre' => $identificador, ':correo' => $identificador]);
+        $stmt->execute([':identificador' => $identificador]);
         $usuario = $stmt->fetch();
+
 
         if (!$usuario) {
             return null;
         }
 
-        // Ajustado a la columna: contrasena
-        if ($clave === $usuario['contrasena'] || password_verify($clave, $usuario['contrasena'])) {
+        // Ajustado a la columna: clave
+        if ($clave === $usuario['clave'] || password_verify($clave, $usuario['clave'])) {
             return $usuario;
         }
+
 
         return null;
     }
