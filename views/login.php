@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
    <div class="login-wrapper">
     <div class="login-container">
         <div class="login-image-section">
-            <img src="../imagenes/logo.png" alt="Doña Solina Logo" class="main-logo">
+            <img src="../imagenes/arma.png" alt="Doña Solina Logo" class="main-logo">
         </div>
 
         <div class="login-form-section">

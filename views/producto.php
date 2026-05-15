@@ -94,14 +94,14 @@ $productos = $productoController->listar();
     <meta name="author" content="Ventas Armas">
 
     <link rel="stylesheet" href="../assetes/css/style_producto.css">
-    <link rel="icon" href="../imagenes/icono.ico">
+    <link rel="icon" href="../imagenes/iconos.ico">
     <title>Inventario - Productos</title>
 </head>
 <body>
 <header>
     <section class="lineaSuperior">
         <div class="lineaSupIzquierda">
-            <img src="../imagenes/logo.png" alt="Logo">
+            <img src="../imagenes/arma.png" alt="Logo">
             <h1>Ventas Armas</h1>
         </div>
         <div class="lineaSupDerecha">

@@ -44,14 +44,15 @@ function e($string) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../assetes/css/style_cliente.css"> <link rel="icon" href="../imagenes/icono.ico">
+    <link rel="stylesheet" href="../assetes/css/style_cliente.css"> 
+    <link rel="icon" href="../imagenes/iconos.ico">
     <title>Doña Solina - Categorías</title>
 </head>
 <body>
     <header>
         <section class="lineaSuperior">
             <div class="lineaSupIzquierda">
-                <img src="../imagenes/logo.png" alt="Logo">
+                <img src="../imagenes/arma.png" alt="Logo">
                 <h1>Doña Solina</h1>
             </div>
             <div class="lineaSupDerecha">

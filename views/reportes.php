@@ -32,7 +32,7 @@ function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
     <header>
         <section class="lineaSuperior">
             <div class="lineaSupIzquierda">
-                <img src="../imagenes/logo.png" alt="Logo Doña Solina">
+                <img src="../imagenes/arma.png" alt="Logo Doña Solina">
                 <h1>Doña Solina</h1>
             </div>
             <div class="lineaSupDerecha">

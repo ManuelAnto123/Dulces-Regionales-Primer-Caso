@@ -82,14 +82,14 @@ $clientes = $clienteController->listar();
     <meta name="author" content="Manuel Garay - Doña Solina">
 
     <link rel="stylesheet" href="../assetes/css/style_cliente.css">
-    <link rel="icon" href="../imagenes/icono.ico">
+    <link rel="icon" href="../imagenes/iconos.ico">
     <title>Doña Solina - Home</title>
 </head>
 <body>
     <header>
         <section class="lineaSuperior">
             <div class="lineaSupIzquierda">
-                <img src="../imagenes/logo.png" alt="Logo Doña Solina">
+                <img src="../imagenes/arma.png" alt="Logo Doña Solina">
                 <h1>Doña Solina</h1>
             </div>
             <div class="lineaSupDerecha">
