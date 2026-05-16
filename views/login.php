@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Doña Solina</title>
+<title>Login - Ventas Armas</title>
     <link rel="stylesheet" href="../assetes/css/style.css">
     <link rel="icon" href="../imagenes/icono.ico">
 </head>
@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
    <div class="login-wrapper">
     <div class="login-container">
         <div class="login-image-section">
-            <img src="../imagenes/arma.png" alt="Doña Solina Logo" class="main-logo">
+<img src="../imagenes/arma.png" alt="Ventas Armas Logo" class="main-logo">
         </div>
 
         <div class="login-form-section">
@@ -69,6 +69,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <button type="submit" class="btn-next">NEXT &rarr;</button>
                 </form>
+
+                <div style="margin-top: 15px; text-align: center;">
+                    <a href="Pagina.php" style="display: inline-block; width: 100%; padding: 12px; background-color: #6c757d; color: white; text-decoration: none; border-radius: 25px; font-weight: bold; box-sizing: border-box; font-size: 0.85rem; transition: background 0.3s;">&larr; VOLVER A LA TIENDA</a>
+                </div>
 
                 <a href="#" class="create-account">Create account</a>
             </div>

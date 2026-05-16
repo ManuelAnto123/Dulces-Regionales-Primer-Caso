@@ -21,19 +21,19 @@ function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sistema de gestión para Dulces Regionales Doña Solina">
-    <meta name="author" content="Manuel Garay - Doña Solina">
+<meta name="description" content="Sistema de gestión para Ventas Armas y Supervivencia">
+<meta name="author" content="Manuel Garay - Ventas Armas">
 
     <link rel="stylesheet" href="../assetes/css/style_reportes.css">
     <link rel="icon" href="../imagenes/icono.ico">
-    <title>Doña Solina - Reportes</title>
+<title>Ventas Armas - Reportes</title>
 </head>
 <body>
     <header>
         <section class="lineaSuperior">
             <div class="lineaSupIzquierda">
                 <img src="../imagenes/arma.png" alt="Logo Doña Solina">
-                <h1>Doña Solina</h1>
+<h1>Ventas Armas</h1>
             </div>
             <div class="lineaSupDerecha">
                 <span>Bienvenido, <strong><?php echo $_SESSION['usuario']; ?></strong></span>
@@ -64,9 +64,11 @@ function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
             <ul>
                 <li><a href="home.php">Dashboard</a></li>
                 <li><a href="pedidos.php">Gestión de Pedidos</a></li>
-                <li><a href="producto.php">Inventario Dulces</a></li>
+                <li><a href="producto.php">Inventario</a></li>
                 <li><a href="cliente.php">Registro Clientes</a></li>
                 <li><a href="reportes.php">Reportes de Venta</a></li>
+                <li><a href="categorias.php">Gestión de Categorías</a></li>
+                <li><a href="ventas.php">Gestión de Ventas</a></li>
             </ul>
         </section>
 
@@ -167,7 +169,7 @@ function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
             </div>
         </section>
         <section class="contacto">
-            <p>© 2026 Doña Solina - Dulces Regionales</p>
+<p>© 2026 Ventas Armas - Supervivencia</p>
             <a href="quienes.php">Nuestra Historia</a>
             <a href="contacto.php">Soporte Técnico</a>
         </section>

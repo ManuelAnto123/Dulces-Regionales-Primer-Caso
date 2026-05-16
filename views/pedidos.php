@@ -141,6 +141,9 @@ function e($str) { return htmlspecialchars($str, ENT_QUOTES, 'UTF-8'); }
         <section class="redes_sociales">
             <div class="redes"><img src="../imagenes/facebook.png" alt="FB"><a href="#">Facebook</a></div>
             <div class="redes"><img src="../imagenes/whatsapp.png" alt="WA"><a href="#">Whatsapp</a></div>
+             <div class="redes">
+                <img src="../imagenes/instagram.png" alt="IG"><a href="#">Instagram</a>
+            </div>
         </section>
         <section class="contacto">
             <p>© 2026 Ventas Armas - Supervivencia</p>

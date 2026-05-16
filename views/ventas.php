@@ -2,6 +2,7 @@
 session_start();
 require_once __DIR__ . '/../controller/VentaController.php';
 require_once __DIR__ . '/../controller/ClienteController.php';
+require_once __DIR__ . '/../controller/ProductoController.php';
 
 // Verificación de sesión
 if (!isset($_SESSION['usuario'])) {
@@ -11,6 +12,7 @@ if (!isset($_SESSION['usuario'])) {
 
 $ventaCtrl = new VentaController();
 $clienteCtrl = new ClienteController();
+$productoCtrl = new ProductoController();
 
 // Procesar registro si viene por POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['registrar_venta'])) {
@@ -19,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['registrar_venta'])) {
 
 $ventas = $ventaCtrl->listar();
 $clientes = $clienteCtrl->listar();
+$productos = $productoCtrl->listar(); // Asegúrate de que exista un controlador para productos y un método listar() que devuelva los productos con sus precios
 
 function e($str) { return htmlspecialchars($str, ENT_QUOTES, 'UTF-8'); }
 ?>
@@ -83,24 +86,145 @@ function e($str) { return htmlspecialchars($str, ENT_QUOTES, 'UTF-8'); }
                     <div class="grid-formulario">
                         <div class="grupo-input">
                             <label>Seleccionar Cliente *</label>
-                            <select name="id_cliente" required style="height: 40px; border: 1px solid #ddd; border-radius: 6px; padding: 0 10px;">
+                            <select name="id_cliente" id="id_cliente" required style="height: 40px; border: 1px solid #ddd; border-radius: 6px; padding: 0 10px;">
                                 <option value="">-- Seleccione --</option>
                                 <?php foreach($clientes as $c): ?>
-                                    <option value="<?= $c['id_cliente'] ?>"><?= e($c['nombre']) ?> (<?= e($c['dni']) ?>)</option>
+                                    <option value="<?= $c['id_cliente'] ?>">
+                                        <?= e($c['nombre']) ?>
+                                    </option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
                         <div class="grupo-input">
-                            <label>Total Pagado (S/.) *</label>
-                            <input type="number" name="total_pagado" step="0.01" placeholder="0.00" required>
+                            <label>Seleccionar Producto *</label>
+                            <select name="id_producto" id="id_producto" style="height: 40px; border: 1px solid #ddd; border-radius: 6px; padding: 0 10px;">
+                                <option value="">-- Seleccione --</option>
+                                <?php foreach($productos as $p): ?>
+                                    <option value="<?= $p['id_producto'] ?>" data-precio="<?= $p['precio_venta'] ?>" data-nombre="<?= e($p['nombre_producto']) ?>">
+                                        <?= e($p['nombre_producto']) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
                         </div>
+                        <div class="grupo-input">
+                            <label>Cantidad *</label>
+                            <input type="number" name="cantidad" id="cantidad" min="1" step="1" value="1" style="height: 40px;">
+                        </div>
+
+                        <div class="grupo-input">
+                            <label>Agregar al detalle</label>
+                            <button type="button" id="btnAgregarDetalle" class="btn-secundario" style="height: 40px; padding: 0 18px;">Agregar</button>
+                        </div>
+
+                        <div class="grupo-input" style="grid-column: 1 / -1;">
+                            <label>Detalle de la venta</label>
+                            <div style="border:1px solid #ddd; border-radius:8px; padding:10px;">
+                                <table style="width:100%; border-collapse: collapse;">
+                                    <thead>
+                                        <tr>
+                                            <th style="text-align:left; padding:6px;">Producto</th>
+                                            <th style="padding:6px;">Cantidad</th>
+                                            <th style="padding:6px;">Precio</th>
+                                            <th style="padding:6px;">Subtotal</th>
+                                            <th style="padding:6px;">Acción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="detalleBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <input type="hidden" name="productos" id="productos_hidden">
+
+                        <div class="grupo-input">
+                            <label>Total Pagado (S/.) *</label>
+                            <input type="number" name="total_pagado" id="total_pagado" step="0.01" placeholder="0.00" readonly required>
+                        </div>
+
+<script>
+    const idProductoSel = document.getElementById('id_producto');
+    const cantidadInput = document.getElementById('cantidad');
+    const totalPagadoInput = document.getElementById('total_pagado');
+    const detalleBody = document.getElementById('detalleBody');
+    const productosHidden = document.getElementById('productos_hidden');
+    const btnAgregar = document.getElementById('btnAgregarDetalle');
+    const formVenta = document.querySelector('.form-cliente');
+
+    let detalle = []; // {id_producto, nombre, cantidad, precio}
+
+    function calcularTotales() {
+        const total = detalle.reduce((acc, it) => acc + (Number(it.cantidad) * Number(it.precio)), 0);
+        totalPagadoInput.value = total.toFixed(2);
+        productosHidden.value = JSON.stringify(detalle);
+    }
+
+    function renderDetalle() {
+        detalleBody.innerHTML = '';
+        detalle.forEach((it, idx) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td style="padding:6px; text-align:left;">${it.nombre}</td>
+                <td style="padding:6px;">${it.cantidad}</td>
+                <td style="padding:6px;">S/. ${Number(it.precio).toFixed(2)}</td>
+                <td style="padding:6px;"><strong>S/. ${(Number(it.cantidad) * Number(it.precio)).toFixed(2)}</strong></td>
+                <td style="padding:6px;">
+                    <button type="button" class="btn-eliminar" data-idx="${idx}">Quitar</button>
+                </td>
+            `;
+            detalleBody.appendChild(tr);
+        });
+
+        detalleBody.querySelectorAll('button[data-idx]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = Number(e.currentTarget.getAttribute('data-idx'));
+                detalle.splice(idx, 1);
+                renderDetalle();
+                calcularTotales();
+            });
+        });
+    }
+
+    function agregarDetalle() {
+        const opt = idProductoSel.options[idProductoSel.selectedIndex];
+        const idProducto = Number(idProductoSel.value);
+        const nombre = opt?.getAttribute('data-nombre') || opt?.text || '';
+        const precio = Number(opt?.getAttribute('data-precio'));
+        const cantidad = Number(cantidadInput.value || 0);
+
+        if (!idProducto || !precio || !cantidad || cantidad <= 0) {
+            alert('Selecciona un producto y cantidad válida');
+            return;
+        }
+
+        detalle.push({ id_producto: idProducto, nombre, cantidad, precio });
+        renderDetalle();
+        calcularTotales();
+
+        // reset cantidad
+        cantidadInput.value = 1;
+        idProductoSel.value = '';
+    }
+
+    formVenta.addEventListener('submit', (e) => {
+        if (detalle.length === 0) {
+            e.preventDefault();
+            alert('Debe agregar al menos un producto a la tabla de detalles antes de finalizar la venta.');
+        }
+    });
+
+    btnAgregar.addEventListener('click', agregarDetalle);
+    renderDetalle();
+    calcularTotales();
+</script>
                     </div>
 
                     <div class="botones-cliente">
                         <button type="submit" name="registrar_venta" class="btn-principal">Finalizar Venta</button>
-                        <button type="reset" class="btn-secundario">Limpiar</button>
+                        <button type="reset" class="btn-secundario" onclick="detalle=[]; renderDetalle(); calcularTotales();">Limpiar</button>
                     </div>
                 </form>
+
 
                 <div class="separador"></div>
 
@@ -116,6 +240,7 @@ function e($str) { return htmlspecialchars($str, ENT_QUOTES, 'UTF-8'); }
                                 <th>Fecha y Hora</th>
                                 <th>Cliente</th>
                                 <th>Vendedor</th>
+                                <th>Producto</th>
                                 <th>Total Pagado</th>
                                 <th>Acciones</th>
                             </tr>
@@ -130,6 +255,7 @@ function e($str) { return htmlspecialchars($str, ENT_QUOTES, 'UTF-8'); }
                                         <td><span class="usuario-activo" style="background: var(--color-primario); font-size: 11px;">
                                             <?php echo e($v['vendedor']); ?>
                                         </span></td>
+                                        <td><?php echo e($v['productos_resumen'] ?? 'Sin detalle'); ?></td>
                                         <td><strong>S/. <?php echo number_format($v['total_pagado'], 2); ?></strong></td>
                                         <td class="acciones-tabla">
                                             <button class="btn-editar">Ver Ticket</button>
@@ -137,7 +263,7 @@ function e($str) { return htmlspecialchars($str, ENT_QUOTES, 'UTF-8'); }
                                     </tr>
                                 <?php endforeach; ?>
                             <?php else: ?>
-                                <tr><td colspan="6" style="text-align:center;">No hay ventas registradas.</td></tr>
+                                <tr><td colspan="7" style="text-align:center;">No hay ventas registradas.</td></tr>
                             <?php endif; ?>
                         </tbody>
                     </table>
