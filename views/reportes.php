@@ -141,9 +141,9 @@ function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
                             <?php if (!empty($ventasFiltradas)): ?>
                                 <?php foreach ($ventasFiltradas as $v): ?>
                                 <tr>
-                                    <td><?php echo date('d/m/Y H:i', strtotime($v['fecha_pedido'])); ?></td>
-                                    <td><?php echo e($v['nombre']." ".$v['apellido']); ?></td>
-                                    <td>S/. <?php echo number_format($v['total'], 2); ?></td>
+                                    <td><?php echo date('d/m/Y H:i', strtotime($v['fecha_pedido'] ?? 'now')); ?></td>
+                                    <td><?php echo e($v['nombre']); ?></td>
+                                    <td>S/. <?php echo number_format($v['total_estimado'] ?? 0, 2); ?></td>
                                 </tr>
                                 <?php endforeach; ?>
                             <?php else: ?>

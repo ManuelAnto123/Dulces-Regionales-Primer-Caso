@@ -258,7 +258,7 @@ function e($str) { return htmlspecialchars($str, ENT_QUOTES, 'UTF-8'); }
                                         <td><?php echo e($v['productos_resumen'] ?? 'Sin detalle'); ?></td>
                                         <td><strong>S/. <?php echo number_format($v['total_pagado'], 2); ?></strong></td>
                                         <td class="acciones-tabla">
-                                            <button class="btn-editar">Ver Ticket</button>
+                                            <a href="generar_ticket.php?id=<?php echo $v['id_venta']; ?>" target="_blank" class="btn-editar" style="text-decoration: none;">Ver Ticket</a>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

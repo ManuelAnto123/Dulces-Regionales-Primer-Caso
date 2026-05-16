@@ -5,9 +5,18 @@ require_once __DIR__ . '/../controller/ClienteController.php';
 
 $pedidoCtrl = new PedidosController();
 $clienteCtrl = new ClienteController();
+$mensaje = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['registrar_pedido'])) {
-    $pedidoCtrl->guardarPedido($_POST);
+    try {
+        $pedidoCtrl->guardarPedido($_POST);
+    } catch (Exception $e) {
+        $mensaje = $e->getMessage();
+    }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar_estado_btn'])) {
+    $pedidoCtrl->actualizarEstado((int)$_POST['id_pedido'], $_POST['estado']);
 }
 
 $pedidos = $pedidoCtrl->listar();
@@ -63,12 +72,17 @@ function e($str) { return htmlspecialchars($str, ENT_QUOTES, 'UTF-8'); }
         <section class="contenido">
             <div class="panel-clientes">
                 <div class="encabezado-panel">
-                    <h1>Nuevo Pedido (Web)</h1>
+                    <h1 id="titulo-form">Nuevo Pedido (Web)</h1>
                 </div>
 
+                <?php if ($mensaje): ?>
+                    <div style="background: #ff7675; color: white; padding: 10px; border-radius: 6px; margin-bottom: 15px;"><?php echo $mensaje; ?></div>
+                <?php endif; ?>
+
                 <form method="POST" class="form-cliente">
+                    <input type="hidden" name="id_pedido" id="id_pedido_input">
                     <div class="grid-formulario">
-                        <div class="grupo-input">
+                        <div class="grupo-input" id="grupo-cliente">
                             <label>Cliente *</label>
                             <select name="id_cliente" required>
                                 <?php foreach($clientes as $c): ?>
@@ -76,7 +90,7 @@ function e($str) { return htmlspecialchars($str, ENT_QUOTES, 'UTF-8'); }
                                 <?php endforeach; ?>
                             </select>
                         </div>
-                        <div class="grupo-input">
+                        <div class="grupo-input" id="grupo-total">
                             <label>Total Estimado *</label>
                             <input type="number" step="0.01" name="total_estimado" required>
                         </div>
@@ -89,15 +103,20 @@ function e($str) { return htmlspecialchars($str, ENT_QUOTES, 'UTF-8'); }
                             </select>
                         </div>
                         <div class="grupo-input">
-                            <label>Estado</label>
-                            <select name="estado">
+                            <label>Estado *</label>
+                            <select name="estado" id="estado_input" required>
                                 <option value="Pendiente">Pendiente</option>
                                 <option value="En Proceso">En Proceso</option>
+                                <option value="Enviado">Enviado</option>
+                                <option value="Entregado">Entregado</option>
+                                <option value="Cancelado">Cancelado</option>
                             </select>
                         </div>
                     </div>
                     <div class="botones-cliente">
-                        <button type="submit" name="registrar_pedido" class="btn-principal">Registrar Pedido</button>
+                        <button type="submit" name="registrar_pedido" id="btn-submit" class="btn-principal">Registrar Pedido</button>
+                        <button type="submit" name="actualizar_estado_btn" id="btn-actualizar" class="btn-principal" style="display:none;">Actualizar Estado</button>
+                        <a href="pedidos.php" id="btn-cancelar" class="btn-secundario" style="display:none;">Cancelar</a>
                     </div>
                 </form>
 
@@ -110,6 +129,8 @@ function e($str) { return htmlspecialchars($str, ENT_QUOTES, 'UTF-8'); }
                                 <th>ID</th>
                                 <th>Fecha</th>
                                 <th>Cliente</th>
+                                <th>Producto</th>
+                                <th>Cant.</th>
                                 <th>Total</th>
                                 <th>Pago</th>
                                 <th>Estado</th>
@@ -122,11 +143,13 @@ function e($str) { return htmlspecialchars($str, ENT_QUOTES, 'UTF-8'); }
                                 <td><?= $p['id_pedido'] ?></td>
                                 <td><?= date('d/m/Y', strtotime($p['fecha_pedido'])) ?></td>
                                 <td><?= e($p['cliente_nombre']) ?></td>
+                                <td><?= e($p['nombre_producto'] ?? 'No especificado') ?></td>
+                                <td><?= $p['cantidad'] ?? 0 ?></td>
                                 <td>S/. <?= number_format($p['total_estimado'], 2) ?></td>
                                 <td><?= e($p['metodo_pago']) ?></td>
                                 <td><span class="usuario-activo"><?= e($p['estado']) ?></span></td>
                                 <td class="acciones-tabla">
-                                    <button class="btn-editar">Atender</button>
+                                    <button class="btn-editar" onclick="prepararAtencion(<?= $p['id_pedido'] ?>, '<?= e($p['estado']) ?>')">Atender</button>
                                 </td>
                             </tr>
                             <?php endforeach; ?>
@@ -136,6 +159,27 @@ function e($str) { return htmlspecialchars($str, ENT_QUOTES, 'UTF-8'); }
             </div>
         </section>
     </main>
+
+    <script>
+        function prepararAtencion(id, estado) {
+            document.getElementById('titulo-form').innerText = 'Atender Pedido #' + id;
+            document.getElementById('id_pedido_input').value = id;
+            document.getElementById('estado_input').value = estado;
+            
+            // Ocultar campos de registro nuevo y quitar obligatoriedad
+            document.getElementById('grupo-cliente').style.display = 'none';
+            document.getElementById('grupo-total').style.display = 'none';
+            document.querySelector('select[name="id_cliente"]').required = false;
+            document.querySelector('input[name="total_estimado"]').required = false;
+            
+            // Alternar botones
+            document.getElementById('btn-submit').style.display = 'none';
+            document.getElementById('btn-actualizar').style.display = 'inline-block';
+            document.getElementById('btn-cancelar').style.display = 'inline-block';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
 
     <footer>
         <section class="redes_sociales">

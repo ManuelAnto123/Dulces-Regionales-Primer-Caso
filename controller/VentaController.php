@@ -12,6 +12,13 @@ class VentaController {
         return $this->modelo->listar();
     }
 
+    public function obtenerTicket(int $id_venta): array {
+        $venta = $this->modelo->obtenerPorId($id_venta);
+        if (!$venta) return [];
+        $detalles = $this->modelo->obtenerDetalles($id_venta);
+        return ['cabecera' => $venta, 'detalles' => $detalles];
+    }
+
 
 
     public function registrar(array $post): void {
@@ -132,4 +139,3 @@ class VentaController {
     }
 
 }
-

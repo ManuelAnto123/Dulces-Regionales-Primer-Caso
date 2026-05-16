@@ -554,7 +554,7 @@
                                 Stock Disponible: <?php echo isset($p['stock_actual']) ? (int)$p['stock_actual'] : 0; ?> u.
                             </div>
 
-                            <a class="btn-card" href="inscripcion_start.php?id=<?php echo urlencode($p['id_producto'] ?? ''); ?>">
+            <a class="btn-card" href="hacer_pedido.php?id=<?php echo urlencode($p['id_producto'] ?? ''); ?>">
                                 Solicitar Pedido
                             </a>
                         </div>

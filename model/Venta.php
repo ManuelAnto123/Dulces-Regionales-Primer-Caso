@@ -62,4 +62,27 @@ class Venta {
             throw new Exception("Stock insuficiente para el producto con ID $id_producto.");
         }
     }
+
+    public function obtenerPorId(int $id_venta): ?array {
+        $sql = "SELECT v.*, c.nombre AS cliente_nombre, c.dni, c.telefono, c.direccion, u.usuario AS vendedor
+                FROM ventas v
+                INNER JOIN clientes c ON v.id_cliente = c.id_cliente
+                INNER JOIN usuarios u ON v.id_usuario = u.id_usuario
+                WHERE v.id_venta = :id_venta
+                LIMIT 1";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['id_venta' => $id_venta]);
+        $res = $stmt->fetch();
+        return $res ?: null;
+    }
+
+    public function obtenerDetalles(int $id_venta): array {
+        $sql = "SELECT dv.*, p.nombre_producto
+                FROM detalle_ventas dv
+                INNER JOIN productos p ON dv.id_producto = p.id_producto
+                WHERE dv.id_venta = :id_venta";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['id_venta' => $id_venta]);
+        return $stmt->fetchAll();
+    }
 }
