@@ -584,18 +584,18 @@
                 <ul class="footer-links">
                     <li><a href="#productos">Ver Catálogo</a></li>
                     <li><a href="login.php">Acceso al Sistema</a></li>
-                    <li><a href="#">Preguntas Frecuentes</a></li>
-                    <li><a href="#">Soporte Técnico</a></li>
+                    <li><a href="faq.php">Preguntas Frecuentes</a></li>
+                    <li><a href="soporte.php">Soporte Técnico</a></li>
                 </ul>
             </div>
 
             <div class="footer-column">
                 <h4>Regulaciones</h4>
                 <ul class="footer-links">
-                    <li><a href="#">Términos y Condiciones</a></li>
-                    <li><a href="#">Política de Privacidad</a></li>
-                    <li><a href="#">Normativa SUCAMEC</a></li>
-                    <li><a href="#">Leyes de Adquisición</a></li>
+                    <li><a href="terminos.php">Términos y Condiciones</a></li>
+                    <li><a href="privacidad.php">Política de Privacidad</a></li>
+                    <li><a href="sucamec.php">Normativa SUCAMEC</a></li>
+                    <li><a href="leyes.php">Leyes de Adquisición</a></li>
                 </ul>
             </div>
 
